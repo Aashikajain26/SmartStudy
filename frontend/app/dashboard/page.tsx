@@ -18,17 +18,28 @@ export default function Dashboard() {
   }
 
   return (
-    <div style={{
-      display: "flex",
-      gap: "20px",
-      flexWrap: "wrap",
+    <main style={{
+      minHeight: "100vh",
+      background: "#0f172a",
+      color: "white",
+      padding: "40px",
+      fontFamily: "Arial"
     }}>
-      <a href="#home" style={{ color: "white" }}>
-        Home</a>
-      <a href="#features" style={{ color: "white" }}>
-        Features</a>
-      <a href="/dashboard" style={{ color: "white",textDecoration: "none" }}>
-        Dashboard</a>
+      <a
+  href="/"
+  style={{
+    display: "inline-block",
+    backgroundColor: "#7c3aed",
+    color: "#ffffff",
+    padding: "12px 20px",
+    borderRadius: "8px",
+    textDecoration: "none",
+    fontWeight: "bold",
+    marginBottom: "20px"
+  }}
+>
+  ← Back to Home
+</a>
 
       <h1 style={{ marginTop: "30px" }}>
         Student Dashboard
@@ -74,6 +85,6 @@ export default function Dashboard() {
           style={{ width: "100%" }}
         />
       </section>
-    </div>
+    </main>
   );
 }
