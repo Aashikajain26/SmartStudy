@@ -1,21 +1,25 @@
 type CardProps = {
+  icon: string;
   title: string;
   description: string;
 };
 
 export default function Card({
+  icon,
   title,
   description,
 }: CardProps) {
   return (
-    <div className="rounded-xl bg-white p-6 shadow-md">
-      <h2 className="text-xl font-bold text-gray-800">
-        {title}
-      </h2>
+    <article className="rounded-2xl border border-slate-700 bg-slate-800 p-6">
+      <span className="text-4xl">{icon}</span>
 
-      <p className="mt-2 text-gray-600">
+      <h3 className="mt-4 text-xl font-bold text-blue-300">
+        {title}
+      </h3>
+
+      <p className="mt-3 leading-relaxed text-slate-300">
         {description}
       </p>
-    </div>
+    </article>
   );
 }
