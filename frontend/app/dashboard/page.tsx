@@ -1,90 +1,79 @@
 "use client";
 
 import { useState } from "react";
+import Link from "next/link";
+import Navbar from "../../components/Navbar";
+import Footer from "../../components/Footer";
 
 export default function Dashboard() {
   const [tasks, setTasks] = useState([
     { name: "Revise class notes", done: false },
     { name: "Practice coding", done: false },
-    { name: "Complete assignment", done: false }
+    { name: "Complete assignment", done: false },
   ]);
 
-  const completed = tasks.filter(task => task.done).length;
+  const completed = tasks.filter((task) => task.done).length;
 
   function toggleTask(index: number) {
-    setTasks(tasks.map((task, i) =>
-      i === index ? { ...task, done: !task.done } : task
-    ));
+    setTasks(
+      tasks.map((task, i) =>
+        i === index ? { ...task, done: !task.done } : task
+      )
+    );
   }
 
   return (
-    <main style={{
-      minHeight: "100vh",
-      background: "#0f172a",
-      color: "white",
-      padding: "40px",
-      fontFamily: "Arial"
-    }}>
-      <a
-  href="/"
-  style={{
-    display: "inline-block",
-    backgroundColor: "#7c3aed",
-    color: "#ffffff",
-    padding: "12px 20px",
-    borderRadius: "8px",
-    textDecoration: "none",
-    fontWeight: "bold",
-    marginBottom: "20px"
-  }}
->
-  ← Back to Home
-</a>
+    <main className="flex min-h-screen flex-col bg-slate-900 text-white">
+      <Navbar />
 
-      <h1 style={{ marginTop: "30px" }}>
-        Student Dashboard
-      </h1>
+      <div className="flex-1 px-6 py-10 md:px-12">
+        <Link
+          href="/"
+          className="inline-block rounded-lg bg-violet-600 px-5 py-3 font-bold"
+        >
+          ← Back to Home
+        </Link>
 
-      <p>Welcome to your SmartStudy dashboard.</p>
+        <h1 className="mt-8 text-3xl font-bold">
+          Student Dashboard
+        </h1>
 
-      <section style={{
-        background: "#1e293b",
-        padding: "25px",
-        borderRadius: "15px",
-        marginTop: "30px",
-        maxWidth: "600px"
-      }}>
-        <h2>Today's Study Goals</h2>
+        <p className="mt-3 text-slate-300">
+          Welcome to your SmartStudy dashboard.
+        </p>
 
-        {tasks.map((task, index) => (
-          <label key={index} style={{
-            display: "block",
-            padding: "12px",
-            margin: "10px 0",
-            background: "#334155",
-            borderRadius: "8px",
-            cursor: "pointer"
-          }}>
-            <input
-              type="checkbox"
-              checked={task.done}
-              onChange={() => toggleTask(index)}
-            />
-            {" "}
-            {task.name}
-          </label>
-        ))}
+        <section className="mt-8 max-w-xl rounded-2xl bg-slate-800 p-6">
+          <h2 className="text-xl font-bold">
+            Today's Study Goals
+          </h2>
 
-        <h3>
-          Progress: {completed} / {tasks.length} tasks
-        </h3>
+          {tasks.map((task, index) => (
+            <label
+              key={index}
+              className="my-3 flex cursor-pointer items-center gap-3 rounded-lg bg-slate-700 p-3"
+            >
+              <input
+                type="checkbox"
+                checked={task.done}
+                onChange={() => toggleTask(index)}
+              />
+              {task.name}
+            </label>
+          ))}
 
-        <progress
-          value={completed}
-          max={tasks.length}
-          style={{ width: "100%" }}
-        />
-      </section>
+          <h3 className="mt-5 font-semibold">
+            Progress: {completed} / {tasks.length} tasks
+          </h3>
+
+          <progress
+            value={completed}
+            max={tasks.length}
+            className="mt-3 w-full accent-violet-500"
+          />
+        </section>
+      </div>
+
+      <Footer />
     </main>
   );
 }
